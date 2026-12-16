@@ -34,7 +34,7 @@ npm install
 npm run dev      # http://localhost:5173/esc/
 npm test
 npm run lint
-npm run deploy   # builds and publishes to GitHub Pages
+npm run deploy   # builds and publishes to the gh-pages-redesign branch
 ```
 
 Room fonts are free Google stand-ins (Metal Mania, Sancreek, Mountains of Christmas) loaded via Fontsource.
