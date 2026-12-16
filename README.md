@@ -1,12 +1,40 @@
-# React + Vite
+# ESC Leaderboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Escape room time leaderboard for Cabin, Circus and Labyrinth.
 
-Currently, two official plugins are available:
+| Screen | URL | Used on |
+|---|---|---|
+| Leaderboard + finish-time reveal | `/esc/#/` | The TV |
+| Post a time | `/esc/#/admin` | The tablet |
+| Standings (every team, searchable, tap to edit) | `/esc/#/admin/standings` | The tablet |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Behaviour
 
-## Expanding the ESLint configuration
+- The TV draws on a fixed 1920×1080 frame scaled to the screen, inside a 5% safe area for overscan.
+- Each room shows its top 10, the average and how many more escapes there are.
+- Times over 60:00 are listed in Standings under "Over the hour" but are not ranked or averaged.
+- Posting a time shows the reveal on the TV for 12 seconds (or until "Close reveal"), then highlights the row for 10 minutes. Timing uses Firebase server time, so it is the same on every device.
+- Times are entered on a keypad as four digits; the colon is added automatically and saved as whole seconds.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Data
+
+```
+leaderboard/{room}/{id}: { team, seconds, score: "MM:SS", postedAt }
+latest:                  { room, id, team, seconds, postedAt, revealClosedAt }
+photos/{room}/{id}:      old team photos, never loaded by the TV
+```
+
+Older entries (keyed by team name with a text `score`) are still read correctly.
+`npm run migrate` backs up the database and reports what it would change; `npm run migrate -- --apply` adds `seconds`, moves photos to `/photos` and clears the old `latestTeamPosted`.
+
+## Development
+
+```
+npm install
+npm run dev      # http://localhost:5173/esc/
+npm test
+npm run lint
+npm run deploy   # builds and publishes to GitHub Pages
+```
+
+Room fonts are free Google stand-ins (Metal Mania, Sancreek, Mountains of Christmas) loaded via Fontsource.

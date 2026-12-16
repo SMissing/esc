@@ -1,20 +1,21 @@
+import { lazy, Suspense } from 'react';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Tv from './tv/Tv';
 
-import React from 'react';
-import { HashRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import Leaderboard from './Leaderboard';
-import Admin from './Admin';
-import './App.css';
+// The TV never loads the admin code.
+const Admin = lazy(() => import('./admin/Admin'));
 
-function App() {
+export default function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/leaderboard" element={<Leaderboard />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/" element={<Leaderboard />} />
-      </Routes>
-    </Router>
+    <HashRouter>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Tv />} />
+          <Route path="/leaderboard" element={<Tv />} />
+          <Route path="/admin/*" element={<Admin />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </HashRouter>
   );
 }
-
-export default App
