@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { deleteEntry, postTime } from '../lib/data';
 import { ROOMS, roomByKey } from '../lib/rooms';
 import { HOUR, digitsToSeconds, formatDigits, formatTime } from '../lib/time';
-import { ordinal, placeFor, recentPosts } from '../lib/standings';
+import { recentPosts } from '../lib/standings';
 
 const UNDO_MS = 15 * 60_000;
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'back'];
@@ -50,7 +50,6 @@ export default function PostTime({ rooms, latest, now, onEdit }) {
   }, []);
 
   const seconds = digitsToSeconds(digits);
-  const r = rooms[room];
   const name = team.trim();
   const overHour = seconds !== null && seconds > HOUR;
 
@@ -114,7 +113,6 @@ export default function PostTime({ rooms, latest, now, onEdit }) {
       </form>
 
       <aside className="post-side">
-        <Preview room={room} r={r} seconds={seconds} name={name} />
         <p className="lbl">Recent posts</p>
         <ul className="recent">
           {recent.map((e, i) => {
@@ -132,43 +130,6 @@ export default function PostTime({ rooms, latest, now, onEdit }) {
           })}
         </ul>
       </aside>
-    </div>
-  );
-}
-
-function Preview({ room, r, seconds, name }) {
-  if (seconds === null) {
-    return (
-      <div className="card">
-        <h3>Where they'll land</h3>
-        <p className="muted">Enter a time to see where the team will place in {room}.</p>
-      </div>
-    );
-  }
-  if (seconds > HOUR) {
-    return (
-      <div className="card">
-        <h3>Where they'll land</h3>
-        <p className="big">Over the hour</p>
-        <p className="muted">Listed under "Over the hour" in the standings, not ranked or averaged.</p>
-      </div>
-    );
-  }
-  const place = placeFor(r, seconds);
-  const idx = place - 1;
-  const before = r.ranked.slice(Math.max(0, idx - 2), idx);
-  const after = r.ranked.slice(idx, idx + 1);
-  const diff = r.average ? r.average - seconds : null;
-  return (
-    <div className="card">
-      <h3>Where they'll land</h3>
-      <p className="big">{ordinal(place)} <small>of {r.ranked.length + 1} in {room}</small></p>
-      {diff !== null && <p className="muted">{formatTime(Math.abs(diff))} {diff >= 0 ? 'faster' : 'slower'} than the {room} average ({formatTime(r.average)})</p>}
-      <div className="mini-list">
-        {before.map(e => <div className="mini" key={e.id}><span>{e.place}</span><span>{e.team}</span><span>{formatTime(e.seconds)}</span></div>)}
-        <div className="mini you"><span>{place}</span><span>{name || 'This team'}</span><span>{formatTime(seconds)}</span></div>
-        {after.map(e => <div className="mini" key={e.id}><span>{e.seconds === seconds ? e.place : e.place + 1}</span><span>{e.team}</span><span>{formatTime(e.seconds)}</span></div>)}
-      </div>
     </div>
   );
 }

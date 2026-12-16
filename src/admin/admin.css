@@ -43,10 +43,11 @@
   font-size: 30px; color: var(--rc); text-shadow: 0 3px 6px rgb(0 0 0 / .7);
 }
 .room-pick button[aria-checked='true'] { border-color: var(--rc); background: color-mix(in srgb, var(--rc) 18%, var(--bg)); }
-.timebox { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.timebox output { font: 600 76px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+/* Fixed height so the keypad never moves while a time is typed */
+.timebox { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 88px; margin-bottom: 14px; overflow: hidden; }
+.timebox output { flex: none; display: block; white-space: nowrap; font: 600 76px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .timebox output.empty { color: var(--line-2); }
-.timebox span { font-size: 15px; font-weight: 600; color: var(--mute); text-align: right; }
+.timebox span { max-width: 220px; font-size: 15px; font-weight: 600; color: var(--mute); text-align: right; }
 .timebox span.ok { color: var(--ok); }
 .timebox span.warn { color: var(--warn); }
 .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }

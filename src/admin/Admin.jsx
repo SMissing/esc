@@ -37,9 +37,7 @@ export default function Admin() {
           </nav>
         </div>
         <div className="topbar-right">
-          <span className={`status${connected ? '' : ' off'}`}>
-            {connected ? (showReveal ? 'TV is showing the reveal' : 'TV showing the leaderboard') : 'Offline, reconnecting…'}
-          </span>
+          {!connected && <span className="status off">Offline, reconnecting…</span>}
           <button type="button" className="btn" onClick={closeReveal} disabled={!showReveal}>Close reveal</button>
         </div>
       </header>
