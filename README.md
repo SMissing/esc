@@ -38,3 +38,11 @@ npm run deploy   # builds and publishes to GitHub Pages
 ```
 
 Room fonts are free Google stand-ins (Metal Mania, Sancreek, Mountains of Christmas) loaded via Fontsource.
+
+## Deploying and rolling back
+
+The redesign is published to the `gh-pages-redesign` branch (`npx gh-pages -d dist -b gh-pages-redesign` after `npm run build`). The previous site is untouched on `gh-pages`.
+
+- **Switch to the redesign:** GitHub → Settings → Pages → Branch: `gh-pages-redesign`.
+- **Roll back the site:** set the Pages branch back to `gh-pages`.
+- **Roll back the data** (only needed if going back to the old site): `node scripts/restore.mjs backups/<file>.json --apply`. It restores the backup taken before the migration, puts back the photos, and carries over any times posted since in the old format. It saves the current state first, so it can be undone as well. Backups live in `backups/` on the machine that ran the migration and are not committed.
